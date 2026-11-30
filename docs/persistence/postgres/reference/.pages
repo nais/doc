@@ -1,4 +1,5 @@
 nav:
+- Backups: backups.md
 - Cloning: cloning.md
 - Example YAML: example.md
 - Extensions: extensions.md

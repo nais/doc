@@ -8,6 +8,8 @@ The point-in-time recovery window is how far back in time a Postgres database ca
 
 For steps, see [Manage Postgres](../how-to/manage.md) and [Create Postgres](../how-to/create.md). To restore, see [Clone or restore Postgres](../how-to/restore-point-in-time.md).
 
+Recovery data is deleted together with the database. To keep data for longer, or after deletion, use [backups](backups.md).
+
 ## Setting
 
 | Property | Value |

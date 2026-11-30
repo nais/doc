@@ -13,6 +13,8 @@ Postgres automatically creates and manages credentials for your workloads. You c
 
 Postgres supports point-in-time recovery within a window you choose (2 to 30 days, default 2). You can clone a database from its backups, either from the latest available point or from a specific time. The clone is a separate database that you can inspect without affecting existing workloads.
 
+For longer retention, you can take backups that are kept for up to two years and survive deletion of the database. A backup can be restored into a new database.
+
 ## Next steps
 
 [:dart: Create Postgres](how-to/create.md)
@@ -25,9 +27,13 @@ Postgres supports point-in-time recovery within a window you choose (2 to 30 day
 
 [:dart: Clone or restore a database](how-to/restore-point-in-time.md)
 
+[:dart: Back up and restore Postgres](how-to/backup.md)
+
 [:dart: Delete Postgres](how-to/delete.md)
 
 [:books: Available extensions](reference/extensions.md)
+
+[:books: Postgres backups](reference/backups.md)
 
 [:books: Postgres cloning](reference/cloning.md)
 
