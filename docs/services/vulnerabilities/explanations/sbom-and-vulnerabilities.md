@@ -5,7 +5,7 @@ tags: [sbom, vulnerabilities, explanation]
 # SBOM and vulnerability detection
 
 Nais connects known vulnerabilities to your deployed workloads.
-Use Nais Console or the CLI to inspect findings. Nais API provides the data to both clients.
+Use Nais Console or the CLI to inspect findings.
 
 An **SBOM** lists the components in an image.
 A **finding** means one of those components matches a known vulnerability.
