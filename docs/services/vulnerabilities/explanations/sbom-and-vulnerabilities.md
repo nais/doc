@@ -15,8 +15,8 @@ A **finding** means one of those components matches a known vulnerability.
 ```mermaid
 graph TD
     Start["Where do I start?"] -->|"No SBOM yet"| SBOM["Generate an SBOM"]
-    Start -->|"Inspect findings"| Clients["Console or CLI"]
-    Start -->|"Get help fixing findings"| MCP["Use Nais MCP"]
+    Start -->|"Inspect findings or find workloads affected by a CVE"| Clients["Console or CLI"]
+    Start -->|"Fix vulnerabilities in my app"| MCP["Use Nais MCP"]
 
     click SBOM "/services/vulnerabilities/how-to/sbom/" "Set up SBOM generation"
     click Clients "/services/vulnerabilities/explanations/sbom-and-vulnerabilities/#console-cli-and-api" "Choose Console or CLI"
@@ -50,7 +50,8 @@ graph TD
 - :wrench: **Console, CLI and API**
 
     ---
-    Inspect deployed findings in Console or list and search them with `nais vulnerability`.
+    Inspect deployed findings in Console or list them with `nais vulnerability`.
+    Find every workload affected by a CVE with `nais vulnerability search <CVE> --my-teams`, or `-A` for all teams.
     Both clients use Nais API.
 
     [Open Console](<<tenant_url("console")>>) | [CLI documentation :octicons-link-external-16:](https://cli.nais.io) | [Nais API](../../../operate/console/api.md)
@@ -58,8 +59,8 @@ graph TD
 - :technologist: **Nais MCP**
 
     ---
-    Give your coding assistant read-only access to findings through Nais API.
-    It can suggest fixes for you to review.
+    Ask your coding assistant to fix vulnerabilities in your app.
+    It reads what can be fixed from Nais and updates your code for you to review.
 
     [Use Nais MCP](#use-findings-with-your-coding-assistant)
 
@@ -103,6 +104,8 @@ Results update asynchronously when images or vulnerability data change.
     Two workloads use the same image, which includes a library with a known vulnerability.
     Nais reports a finding in each workload. These are two affected workloads, not two different vulnerabilities.
     A finding includes the fixed version when the advisory provides one.
+    A fixed version can be on a different release branch than yours, so check that it is compatible before you upgrade.
+    No known fix does not mean the finding cannot be fixed: a newer base image or a replacement package may remove it.
 
 A finding identifies an affected component; it does not by itself prove that vulnerable code is reachable or exploitable in your workload.
 
@@ -120,32 +123,39 @@ Your team keeps its assessments valid as the application changes.
 
 !!! info "No findings does not mean no vulnerabilities"
     An image may be unresolved, its SBOM missing, or its scan pending or failed.
+    A completed scan can also report an error from a later rescan; the older findings may then remain.
     Even a completed scan only finds matches supported by the SBOM and known vulnerability data.
 
 ## Use findings with your coding assistant
 
-With the [Nais CLI's MCP server :octicons-link-external-16:](https://github.com/nais/cli/blob/main/MCP.md) configured and your repository open, you can ask: **"Fix vulnerabilities in this app."**
+With the [Nais CLI's MCP server :octicons-link-external-16:](https://github.com/nais/cli/blob/main/MCP.md) (`nais alpha mcp serve`) configured and your repository open, you can ask: **"Fix vulnerabilities in this app."**
 
 ```mermaid
 sequenceDiagram
-    accTitle: Use Nais findings to help fix your application
-    accDescr: Your coding assistant uses Nais vulnerability findings to suggest fixes. You review and test changes before deployment, then check the updated findings.
+    accTitle: Fix vulnerabilities in your application with Nais MCP
+    accDescr: Your coding assistant reads what is deployed and what can be fixed from Nais, updates dependencies in your repository and runs your tests. You review and deploy. The assistant then checks that the new image is running and scanned, and reads the updated findings.
 
     actor You
     participant Assistant as Coding assistant
     participant Nais as Nais API via MCP
 
     You->>Assistant: Fix vulnerabilities in this app
-    Assistant->>Nais: Read vulnerability findings
-    Nais-->>Assistant: Affected packages and available fixes
-    Assistant-->>You: Suggested code changes
-    Note over You,Assistant: You review, test and deploy changes.
-    You->>Assistant: Check the updated findings
-    Assistant->>Nais: Read deployment and scan status
-    Nais-->>Assistant: Updated findings and scan coverage
-    Assistant-->>You: Results to review
+    Assistant->>Nais: Read deployed findings
+    Nais-->>Assistant: Affected packages, installed and fixed versions, suppressions and scan coverage
+    Assistant->>Assistant: Update dependencies and run tests in your repository
+    Assistant-->>You: Changes to review
+    Note over You,Assistant: You review and deploy the changes.
+    You->>Assistant: Check the new deploy
+    Assistant->>Nais: Check the new image digest
+    Nais-->>Assistant: Image running and scanned, updated findings
+    Assistant-->>You: Remaining findings to review
 ```
 
-Nais MCP gives your coding assistant access to vulnerability findings so it can suggest fixes in your code.
-You review and test the changes before deploying, then check the updated findings in Console or the CLI.
-The MCP server only reads data; it does not change your code, deploy or suppress findings.
+Through Nais MCP, your assistant sees what is deployed and what can be fixed: affected packages per image, installed versions, reported fix versions, findings without a known fix, suppressions and scan coverage.
+It compares this with your repository, updates dependencies and runs your tests.
+You review the changes and deploy.
+
+After the deploy, the assistant checks that the new image is running and scanned, then reads the updated findings.
+A successful check does not mean zero findings.
+
+The MCP server only reads from Nais. Your assistant edits code in your repository, but nothing is deployed or suppressed without you.
