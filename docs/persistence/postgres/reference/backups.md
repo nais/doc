@@ -16,7 +16,7 @@ For steps, see [Back up and restore Postgres](../how-to/backup.md).
 | Retention | 2 to 30 days, default 2 | 1 to 730 days, default 30 |
 | Created | Automatically | When you request it |
 | Deleted with the database | Yes | No |
-| Restore with | [Cloning](cloning.md) | Restore from backup |
+| Restore with | [Cloning](cloning.md) | [Restore from backup](../how-to/backup.md#restore-a-backup) |
 
 ## Settings
 
