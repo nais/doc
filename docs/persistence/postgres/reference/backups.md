@@ -51,11 +51,33 @@ A restore creates a new database in the same team and environment as the backup.
 | Disk size | The backup's disk size by default. Can be increased, but not decreased |
 | High availability | Off by default |
 | CPU and memory | Platform defaults, unless you set them |
-| Recovery window | Default 2 days, unless you set it |
+| Recovery window | Default 2 days. Can be set in Console, not in the CLI |
 
 The restore runs asynchronously. It is complete when the new database has taken its own first backup and no longer depends on the backup. The source backup can still expire or be deleted afterwards without affecting the restored database.
 
-If the restore fails, the database page shows the reason. A failed restore is not a usable database: delete it and try again with a new database.
+In the CLI, `nais postgres get` shows **Restored from** and **Restore status**. If the restore fails, the database page and `nais postgres get` show the reason. A failed restore is not a usable database: delete it and try again with a new database.
+
+## CLI flags
+
+`nais postgres backup create <POSTGRES-NAME>`:
+
+| Flag | Description |
+| --- | --- |
+| `--name` | Backup name. Default `<POSTGRES-NAME>-<YYYYMMDD>-<HHMM>` in UTC |
+| `--retention-days` | Retention, 1 to 730. Default 30 |
+| `--yes`, `-y` | Skip the confirmation prompt |
+
+`nais postgres backup restore <BACKUP-NAME> <NEW-POSTGRES-NAME>`:
+
+| Flag | Description |
+| --- | --- |
+| `--high-availability true\|false` | High availability. Default off |
+| `--cpu` | CPU request, for example `500m`. Default is the platform default |
+| `--memory` | Memory request, for example `2Gi`. Default is the platform default |
+| `--disk-size` | Disk size, for example `50Gi`. Default is the backup's disk size, and it must not be smaller |
+| `--yes`, `-y` | Skip the confirmation prompt |
+
+`nais postgres backup list` accepts `--postgres <POSTGRES-NAME>` and `--output json`. `nais postgres backup delete <BACKUP-NAME>` accepts `--yes`. All commands require `--team`. Without `--environment`, the CLI finds the environment or asks you to choose.
 
 ## Permissions
 
