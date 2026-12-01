@@ -32,7 +32,7 @@ The retention of a backup cannot be changed after it is created.
 | Status | Meaning |
 | --- | --- |
 | preparing | The backup is waiting to start |
-| running | The database is being backed up, copied and verified in the disaster-recovery bucket |
+| creating | The database is being backed up, copied and verified in the disaster-recovery bucket |
 | completed | The backup is verified and can be restored until it expires |
 | failed | The backup cannot be used. The reason is shown with the status |
 
