@@ -19,7 +19,7 @@ Backups are currently managed in Nais Console only. You must be a member of the 
 5. Optionally, change **Retention (days)**: 1 to 730, counted from when the backup completes. The default is 30.
 6. Select **Create backup**.
 
-The backup runs asynchronously. Its status changes from **preparing** to **running** to **completed**. The list updates automatically while backups are in progress. Once the backup is completed, **Expires** shows when it will be deleted.
+The backup runs asynchronously. Its status changes from **preparing** to **creating** to **completed**. The list updates automatically while backups are in progress. Once the backup is completed, **Expires** shows when it will be deleted.
 
 If the status is **failed**, hover it to see the reason, and create a new backup when the problem is fixed.
 
