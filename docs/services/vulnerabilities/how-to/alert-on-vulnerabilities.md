@@ -113,11 +113,9 @@ Alternatively, you can create alerts directly in Grafana without deploying Kuber
 
 See [Create alert in Grafana](../../../observability/alerting/how-to/grafana.md) for a complete step-by-step guide.
 
-## Check metric coverage and freshness
+## Check metric coverage
 
 Check scan coverage in Nais Console before treating a missing series as a clean workload. Workloads without a scanned image have no series. Scanned workloads export all five severity values (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `UNKNOWN`), including zeros.
-
-Monitor `v0s_workload_metrics_last_success_timestamp_seconds` for stale counts. It is zero until the first successful refresh. Counts refresh every 5 minutes with a 1-minute query timeout. A failed refresh keeps the previous values, so vulnerability alerts alone do not detect a stalled refresh.
 
 ??? note "Metric update delay"
     New scans and suppressions appear in metrics at the next successful refresh, up to 5 minutes later, plus normal metrics propagation time. Alerts clear only after Prometheus collects the updated metrics. New advisories appear after the next vulnerability database update and rescan, followed by a metrics refresh.
