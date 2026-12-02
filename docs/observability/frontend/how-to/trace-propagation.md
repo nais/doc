@@ -54,7 +54,11 @@ initializeFaro({
     new TracingInstrumentation({
       instrumentationOptions: {
         propagateTraceHeaderCorsUrls: [
+{% if tenant() == "nav" %}
           /https:\/\/my-backend\.nav\.no\/.*/,
+{% else %}
+          /https:\/\/my-backend\.<<tenant()>>\.cloud\.nais\.io\/.*/,
+{% endif %}
         ],
       },
     }),

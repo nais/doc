@@ -64,7 +64,7 @@ graph LR
               action: "Check the logs using `kubectl logs` for errors and check upstream services."
               message: "Requests to `{{ $labels.server_address }}` are failing at {{ $value }}% over the last 5 minutes."
               runbook_url: "https://github.com/navikt/my-app-runbook/blob/main/HttpClientErrorRateHigh.md"
-              dashboard_url: "https://grafana.nav.cloud.nais.io/d/000000000/my-app"
+              dashboard_url: "https://grafana.<<tenant()>>.cloud.nais.io/d/000000000/my-app"
             labels:
               severity: warning
               namespace: my-team

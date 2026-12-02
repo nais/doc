@@ -41,10 +41,10 @@ Each team (or a collection of teams) can get their own Unleash instance. You can
 
 Each team has their own instance of Unleash. Each Unleash instance has two addresses:
 
-| Address                                            | Description    | Access from         | Authentication |
-| -------------------------------------------------- | -------------- | ------------------- | -------------- |
-| `https://<team>-unleash-web.iap.nav.cloud.nais.io` | Web UI address | Internet            | `@nav.no` user |
-| `https://<team>-unleash-api.nav.cloud.nais.io/api` | API address    | nais and naisdevice | API token      |
+| Address                                                       | Description    | Access from                      | Authentication |
+| ------------------------------------------------------------- | -------------- | -------------------------------- | -------------- |
+| `https://<team>-unleash-web.iap.<<tenant()>>.cloud.nais.io`   | Web UI address | Internet                         | {% if tenant() == "nav" %}`@nav.no` user{% else %}work account{% endif %} |
+| `https://<team>-unleash-api.<<tenant()>>.cloud.nais.io/api`   | API address    | nais and <<naisdevice_name()>>   | API token      |
 
 \*replace `<team>` with your team name.
 
@@ -65,13 +65,13 @@ spec:
   accessPolicy:
     outbound:
       external:
-        - host: <team>-unleash-api.nav.cloud.nais.io
+        - host: <team>-unleash-api.<<tenant()>>.cloud.nais.io
 ```
 
 If you don't do this you will see a similar error in your application logs:
 
 ```text
-ECONNRESET", host: "<team>-unleash-api.nav.cloud.nais.io", port: 443
+ECONNRESET", host: "<team>-unleash-api.<<tenant()>>.cloud.nais.io", port: 443
 ```
 
 #### Access from frontend applications

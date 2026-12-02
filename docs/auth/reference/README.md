@@ -263,8 +263,8 @@ https://<ingress>/oauth2/login
 To log in an end-user, redirect them to this endpoint.
 After login, they are by default redirected back to the matching context path for your application's ingress:
 
-- `/` for `https://<app>.nav.no`
-- `/path` for `https://nav.no/path`
+- `/` for `https://<app>.<<example_domain("external")>>`
+- `/path` for `https://<<example_domain("external")>>/path`
 
 Supported query parameters:
 
@@ -688,8 +688,8 @@ https://<ingress>/oauth2/login
 To log in an end-user, redirect them to this endpoint.
 After login, they are by default redirected back to the matching context path for your application's ingress:
 
-- `/` for `https://<app>.<<tenant()>>.example`
-- `/path` for `https://<<tenant()>>.example/path`
+- `/` for `https://<app>.<<example_domain("external")>>`
+- `/path` for `https://<<example_domain("external")>>/path`
 
 Supported query parameters:
 
