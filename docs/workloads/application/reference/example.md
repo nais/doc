@@ -67,6 +67,7 @@ spec:
         namespace: q2
       - application: '*'
         namespace: q3
+{%- if tenant() in ("nav", "atil") %}
   azure:
     application:
       allowAllUsers: true
@@ -88,6 +89,7 @@ spec:
         requests:
           cpu: 20m
           memory: 32Mi
+{%- endif %}
   command:
   - /app/myapplication
   - --param
@@ -175,6 +177,7 @@ spec:
       tier: db-f1-micro
       transactionLogRetentionDays: 3
       type: POSTGRES_18
+{%- if tenant() == "nav" %}
   idporten:
     enabled: true
     sidecar:
@@ -192,11 +195,12 @@ spec:
         requests:
           cpu: 20m
           memory: 32Mi
+{%- endif %}
   image: navikt/testapp:69.0.0
   ingresses:
-  - https://myapplication.nav.no
+  - https://myapplication.<<example_domain("external")>>
   kafka:
-    pool: nav-dev
+    pool: <KAFKA-POOL>
     streams: true
   leaderElection: true
   liveness:
@@ -213,6 +217,7 @@ spec:
       - /some/path
       - /api/**
     provider: openid
+{%- if tenant() == "nav" %}
   maskinporten:
     enabled: true
     scopes:
@@ -232,6 +237,7 @@ spec:
         product: arbeid
         separator: ':'
         visibility: public
+{%- endif %}
   observability:
     autoInstrumentation:
       destinations:
@@ -270,8 +276,8 @@ spec:
     port: 8080
     timeout: 1
   redirects:
-  - from: https://myapplication-old.nav.no
-    to: https://myapplication.nav.no
+  - from: https://myapplication-old.<<example_domain("external")>>
+    to: https://myapplication.<<example_domain("external")>>
   replicas:
     cpuThresholdPercentage: 50
     disableAutoScaling: true
@@ -321,12 +327,16 @@ spec:
   valkey:
   - access: readwrite
     instance: cache
+{%- if tenant() == "nav" %}
   vault:
     enabled: true
     paths:
     - format: env
       kvPath: /kv/preprod/fss/application/namespace
       mountPath: /var/run/secrets/nais.io/vault
+{%- endif %}
+{%- if tenant() == "nav" %}
   webproxy: true
+{%- endif %}
 status: {}
 ```

@@ -162,7 +162,7 @@ spec:
       type: POSTGRES_18
   image: navikt/testapp:69.0.0
   kafka:
-    pool: nav-dev
+    pool: <KAFKA-POOL>
     streams: true
   liveness:
     failureThreshold: 10
@@ -258,6 +258,8 @@ spec:
     - format: env
       kvPath: /kv/preprod/fss/application/namespace
       mountPath: /var/run/secrets/nais.io/vault
+{%- if tenant() == "nav" %}
   webproxy: true
+{%- endif %}
 status: {}
 ```

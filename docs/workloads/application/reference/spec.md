@@ -3722,7 +3722,7 @@ Required: `false`<br />
     ``` yaml
     spec:
       ingresses:
-        - https://myapplication.nav.no
+        - https://myapplication.<<example_domain("external")>>
     ```
 
 ## kafka
@@ -3739,7 +3739,7 @@ Required: `false`<br />
     ``` yaml
     spec:
       kafka:
-        pool: nav-dev
+        pool: <KAFKA-POOL>
         streams: true
     ```
 
@@ -3753,7 +3753,7 @@ Required: `true`<br />
     ``` yaml
     spec:
       kafka:
-        pool: nav-dev
+        pool: <KAFKA-POOL>
     ```
 
 ### kafka.streams
@@ -5028,8 +5028,8 @@ Required: `false`<br />
     ``` yaml
     spec:
       redirects:
-        - from: https://myapplication-old.nav.no
-          to: https://myapplication.nav.no
+        - from: https://myapplication-old.<<example_domain("external")>>
+          to: https://myapplication.<<example_domain("external")>>
     ```
 
 ### redirects[].from
@@ -5041,8 +5041,8 @@ Pattern: `^https:\/\/.+$`<br />
     ``` yaml
     spec:
       redirects:
-        - from: https://myapplication-old.nav.no
-          to: https://myapplication.nav.no
+        - from: https://myapplication-old.<<example_domain("external")>>
+          to: https://myapplication.<<example_domain("external")>>
     ```
 
 ### redirects[].to
@@ -5054,8 +5054,8 @@ Pattern: `^https:\/\/.+$`<br />
     ``` yaml
     spec:
       redirects:
-        - from: https://myapplication-old.nav.no
-          to: https://myapplication.nav.no
+        - from: https://myapplication-old.<<example_domain("external")>>
+          to: https://myapplication.<<example_domain("external")>>
     ```
 
 ## replicas

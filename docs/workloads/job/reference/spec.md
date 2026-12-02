@@ -3215,7 +3215,7 @@ Required: `false`<br />
     ``` yaml
     spec:
       kafka:
-        pool: nav-dev
+        pool: <KAFKA-POOL>
         streams: true
     ```
 
@@ -3229,7 +3229,7 @@ Required: `true`<br />
     ``` yaml
     spec:
       kafka:
-        pool: nav-dev
+        pool: <KAFKA-POOL>
     ```
 
 ### kafka.streams
