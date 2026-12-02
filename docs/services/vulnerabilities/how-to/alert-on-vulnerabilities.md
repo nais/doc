@@ -1,11 +1,18 @@
 ---
-description: Set up Prometheus or Grafana alerts for vulnerability findings in your workloads, including critical severity, known exploitation, high priority, and high risk scores.
+description: Set up Prometheus or Grafana alerts for critical and known exploited vulnerabilities in your workloads.
 tags: [how-to, vulnerabilities, alerting, prometheus, grafana]
 ---
 
 # Alert on vulnerabilities
 
-Use Nais workload metrics to alert your team when vulnerabilities exceed your chosen thresholds. Suppressed vulnerabilities are excluded.
+Use Nais workload metrics to alert your team when vulnerabilities exceed your chosen thresholds. Each vulnerability is counted once per workload and canonical ID, using its highest severity. Suppressed vulnerabilities are excluded.
+
+!!! warning "Migration"
+    Replace `workload_cluster`, `workload_namespace`, and `workload_name` selectors with `environment`, `team`, and `workload`. The `workload_type` label is no longer exported, and severity `UNASSIGNED` is now `UNKNOWN`.
+
+    The metrics `nais_workload_vulnerabilities_priority` and `nais_workload_risk_score` are no longer exported. Replace rules that use them with severity or KEV alerts, choosing thresholds for your team's needs.
+
+Use `max`, not `sum`, across replicas: each replica exports counts for the same workloads.
 
 ## Prerequisites
 
@@ -31,103 +38,47 @@ Create a `PrometheusRule` in your namespace that triggers an alert when the numb
         - name: vulnerability-alerts
           rules:
             - alert: CriticalVulnerability
-              expr: nais_workload_vulnerabilities{severity="CRITICAL", workload_namespace="<MY-TEAM>"} > 0
+              expr: max by (environment, team, workload) (nais_workload_vulnerabilities{severity="CRITICAL", team="<MY-TEAM>"}) > 0
               for: 10m
               annotations:
-                summary: "Critical vulnerability detected in {{ $labels.workload_name }}"
+                summary: "Critical vulnerability detected in {{ $labels.workload }} ({{ $labels.environment }})"
                 consequence: "The workload is running with one or more critical vulnerabilities."
-                action: "Go to Nais Console and handle the vulnerability for {{ $labels.workload_name }}."
+                action: "Go to Nais Console and handle the vulnerability for {{ $labels.workload }}."
               labels:
                 namespace: <MY-TEAM>
                 severity: critical
     ```
 
-## Alert on known exploitation and high priority
+## Alert on known exploitation
 
-Use `nais_workload_vulnerabilities_kev` to alert on vulnerabilities with known exploitation, or `nais_workload_vulnerabilities_priority{priority="HIGH"}` for the broader high-priority group.
+Use `nais_workload_vulnerabilities_kev` to alert on vulnerabilities listed in the [CISA KEV catalog :octicons-link-external-16:](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).
 
-The priority metric emits `HIGH`, `ELEVATED`, and `MONITOR`.
+The KEV series is absent until the catalog is loaded. An absent series does not mean zero known exploited vulnerabilities.
 
-- The KEV metric counts findings with `has_kev_entry=true`, based on the [CISA KEV catalog :octicons-link-external-16:](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).
-- `HIGH` counts findings with a KEV entry, known ransomware use, [EPSS :octicons-link-external-16:](https://www.first.org/epss/) percentile `>= 0.95`, or EPSS score `>= 0.10`.
-- To alert on `ELEVATED` instead, change the priority selector. This tier covers critical or high severity findings with EPSS percentile `>= 0.90` that do not qualify for `HIGH`. Remaining findings are `MONITOR`.
-
-A finding belongs to only one priority tier. KEV findings also count as `HIGH`, so deploying both rules below can produce two alerts for the same workload. Choose the rule that matches your team's needs.
-
-???+ note ".nais/alert-priority-vulnerabilities.yaml"
+???+ note ".nais/alert-kev-vulnerabilities.yaml"
 
     ```yaml
     apiVersion: monitoring.coreos.com/v1
     kind: PrometheusRule
     metadata:
-      name: priority-vulnerability-alerts
+      name: kev-vulnerability-alerts
       namespace: <MY-TEAM>
       labels:
         team: <MY-TEAM>
     spec:
       groups:
-        - name: priority-vulnerability-alerts
+        - name: kev-vulnerability-alerts
           rules:
             - alert: KnownExploitedVulnerability
-              expr: nais_workload_vulnerabilities_kev{workload_namespace="<MY-TEAM>"} > 0
+              expr: max by (environment, team, workload) (nais_workload_vulnerabilities_kev{team="<MY-TEAM>"}) > 0
               for: 10m
               annotations:
-                summary: "Known exploited vulnerability detected in {{ $labels.workload_name }}"
+                summary: "Known exploited vulnerability detected in {{ $labels.workload }} ({{ $labels.environment }})"
                 consequence: "The workload has one or more vulnerabilities with known exploitation."
-                action: "Open Nais Console and handle the vulnerability for {{ $labels.workload_name }}."
+                action: "Open Nais Console and handle the vulnerability for {{ $labels.workload }}."
               labels:
                 namespace: <MY-TEAM>
                 severity: critical
-            - alert: HighPriorityVulnerability
-              expr: nais_workload_vulnerabilities_priority{priority="HIGH", workload_namespace="<MY-TEAM>"} > 0
-              for: 10m
-              annotations:
-                summary: "High-priority vulnerability detected in {{ $labels.workload_name }}"
-                consequence: "The workload has one or more HIGH priority vulnerabilities."
-                action: "Open Nais Console and handle the vulnerability for {{ $labels.workload_name }}."
-              labels:
-                namespace: <MY-TEAM>
-                severity: warning
-    ```
-
-## Alert on high risk score
-
-You can also alert based on `nais_workload_risk_score` if you prefer a single aggregated alert per workload instead of one per severity level.
-
-The risk score is calculated as:
-
-```text
-(CRITICAL × 10) + (HIGH × 5) + (MEDIUM × 3) + (LOW × 1) + (UNASSIGNED × 5)
-```
-
-Here, `HIGH` means CVSS severity, not the `HIGH` priority tier. The score does not include KEV or EPSS.
-
-A workload with 1 critical vulnerability scores 10, while 20 critical vulnerabilities score 200. Choose a threshold that matches your team's risk tolerance. The example below triggers only when the score exceeds `200`, not when it equals `200`.
-
-???+ note ".nais/alert-risk-score.yaml"
-
-    ```yaml
-    apiVersion: monitoring.coreos.com/v1
-    kind: PrometheusRule
-    metadata:
-      name: risk-score-alerts
-      namespace: <MY-TEAM>
-      labels:
-        team: <MY-TEAM>
-    spec:
-      groups:
-        - name: risk-score-alerts
-          rules:
-            - alert: HighRiskScore
-              expr: nais_workload_risk_score{workload_namespace="<MY-TEAM>"} > 200
-              for: 10m
-              annotations:
-                summary: "High risk score for {{ $labels.workload_name }}"
-                consequence: "The workload has accumulated a high vulnerability score."
-                action: "Go to Nais Console and handle vulnerabilities for {{ $labels.workload_name }}."
-              labels:
-                namespace: <MY-TEAM>
-                severity: warning
     ```
 
 ## Activate alerts
@@ -139,7 +90,7 @@ A workload with 1 critical vulnerability scores 10, while 20 critical vulnerabil
     Apply the rule file you created, for example:
 
     ```bash
-    kubectl apply -f .nais/alert-priority-vulnerabilities.yaml
+    kubectl apply -f .nais/alert-kev-vulnerabilities.yaml
     ```
 
 ## Send alerts to a dedicated Slack channel
@@ -156,14 +107,20 @@ Alternatively, you can create alerts directly in Grafana without deploying Kuber
 2. Click **New alert rule**
 3. Select the Prometheus/Mimir data source that contains `nais_workload_*` metrics and use e.g.:
    ```promql
-   nais_workload_vulnerabilities_priority{priority="HIGH", workload_namespace="<MY-TEAM>"}
+   max by (environment, team, workload) (nais_workload_vulnerabilities_kev{team="<MY-TEAM>"})
    ```
 4. Set the threshold and connect to a Slack contact point
 
 See [Create alert in Grafana](../../../observability/alerting/how-to/grafana.md) for a complete step-by-step guide.
 
-??? note "Metric update delay after suppression"
-    After suppressing a vulnerability, the database is updated immediately. Workload metrics (`nais_workload_vulnerabilities`, `nais_workload_vulnerabilities_kev`, `nais_workload_vulnerabilities_priority`, `nais_workload_risk_score`) are recomputed periodically (default: every 5 minutes), and alerts clear only after Prometheus collects the updated metrics. Expect up to 5 minutes before the next refresh, plus normal metrics propagation time.
+## Check metric coverage and freshness
+
+Check scan coverage in Nais Console before treating a missing series as a clean workload. Workloads without a scanned image have no series. Scanned workloads export all five severity values (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `UNKNOWN`), including zeros.
+
+Monitor `v0s_workload_metrics_last_success_timestamp_seconds` for stale counts. It is zero until the first successful refresh. Counts refresh every 5 minutes with a 1-minute query timeout. A failed refresh keeps the previous values, so vulnerability alerts alone do not detect a stalled refresh.
+
+??? note "Metric update delay"
+    New scans and suppressions appear in metrics at the next successful refresh, up to 5 minutes later, plus normal metrics propagation time. Alerts clear only after Prometheus collects the updated metrics. New advisories appear after the next vulnerability database update and rescan, followed by a metrics refresh.
 
 ## Learn more
 
