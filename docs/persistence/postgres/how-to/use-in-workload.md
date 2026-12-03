@@ -38,3 +38,7 @@ Configure your JDBC client to use the provided JDBC URL. It includes the usernam
 With the default `admin` role, use `READWRITE_PGJDBCURL` for application traffic and `PGJDBCURL` for schema migrations.
 
 For `role: read`, use `READ_PGJDBCURL` for read-only access. If you set `envPrefix`, include it in the variable names, for example `MYDB_READWRITE_PGJDBCURL`.
+
+## Certificate renewal
+
+Nais renews database CA and client certificates **7 days before expiry** and updates the mounted files on disk without restarting your workload. Make sure your application monitors certificate expiry and loads the renewed certificates from `/var/run/secrets/nais.io/postgres/<postgres>/` before the old ones expire; see [Certificate lifetime and renewal](../reference/workload-credentials.md#certificate-lifetime-and-renewal).

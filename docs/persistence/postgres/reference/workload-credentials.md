@@ -20,9 +20,10 @@ Each credential set contains these variables:
 | `PGSSLCERT` | Path to the workload's client certificate |
 | `PGSSLKEY` | Path to the workload's PEM client key |
 | `PGSSLROOTCERT` | Path to the CA certificate |
+| `PGURL` | PostgreSQL connection URI, including username and TLS settings |
 | `PGJDBCURL` | JDBC URL for pgJDBC, including username and TLS settings |
 
-`PGJDBCURL` uses `sslmode=verify-full` and includes paths to the CA certificate, client certificate and PKCS#8 DER key.
+`PGURL` and `PGJDBCURL` use `sslmode=verify-full` and include paths to the CA certificate and client certificate. `PGURL` points to the PEM key (`tls.key`), while `PGJDBCURL` points to the PKCS#8 DER key (`tls.pk8`).
 
 ## Certificate and key files
 
@@ -31,7 +32,7 @@ Each credential set has files under `/var/run/secrets/nais.io/postgres/<postgres
 | File | Format and use |
 | --- | --- |
 | `tls.crt` | PEM client certificate |
-| `tls.key` | PEM private key, referenced by `PGSSLKEY` |
+| `tls.key` | PEM private key, referenced by `PGSSLKEY` and `PGURL` |
 | `tls.pk8` | The same private key in unencrypted PKCS#8 DER format, referenced by `PGJDBCURL` |
 
 The shared CA certificate is at `/var/run/secrets/nais.io/postgres/<postgres>/ca.crt`.
@@ -53,3 +54,14 @@ For example, a `readwrite` credential has variables such as `READWRITE_PGHOST` a
 When you set `envPrefix`, it is prepended before the role prefix. With `envPrefix: MYDB_`, a `readwrite` credential has variables such as `MYDB_READWRITE_PGJDBCURL`.
 
 When `envPrefix` is not set, PostgreSQL clients that support standard `PG*` environment variables work out of the box with the unprefixed `admin` credentials. Use the `READWRITE_` credentials for the long-running application process when the workload also runs schema migrations.
+
+## Certificate lifetime and renewal
+
+| Property | Value |
+| --- | --- |
+| Certificates covered | `ca.crt` and `<credential>/tls.crt` |
+| Validity period | 90 days |
+| Renewal window | 7 days before expiry |
+| Delivery | Mounted files under `/var/run/secrets/nais.io/postgres/<postgres>/` are updated in place |
+
+Open PostgreSQL connections remain valid until closed. Workloads are responsible for loading the renewed certificate files before the previous certificates expire.
