@@ -18,9 +18,7 @@ Simply add [nais/docker-build-push](https://github.com/nais/docker-build-push) t
 1. GitHub actions should be pinned to a SHA for better security. Read more in GitHub [Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions).
 
 ??? note "Opt out"
-    Opt out of Salsa for this workload.
-
-    If you want to opt out of Salsa, set the `salsa` input to `false`.
+    Opt out of SBOM generation and attestation for this workload by setting the `salsa` input to `false`.
 
     ```yaml
     salsa: false
@@ -28,8 +26,8 @@ Simply add [nais/docker-build-push](https://github.com/nais/docker-build-push) t
 
 ### Attest sign
 
-The `nais/docker-build-push` action default push to Google Container Registry (GAR).
-If you want to push to another registry, you can use the [nais/attest-sign](https://github.com/nais/attest-sign) to generate sbom and sign the attestation.
+The `nais/docker-build-push` action pushes to Google Artifact Registry (GAR) by default.
+If you push to another registry, use [nais/attest-sign :octicons-link-external-16:](https://github.com/nais/attest-sign) to generate an SBOM and sign the attestation.
 
 ```yaml
  - uses: nais/attest-sign@v1 # Should be pinned (1)

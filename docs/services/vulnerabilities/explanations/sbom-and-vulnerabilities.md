@@ -38,8 +38,8 @@ graph TD
 - :telescope: **Vulnerability detection**
 
     ---
-    Nais checks those components against known vulnerability data.
-    New data triggers rescanning without a new build.
+    Nais matches those components against the Trivy vulnerability database.
+    New advisories trigger rescanning without a new build.
 
     [Understand the findings](#understand-and-assess-findings)
 
@@ -67,10 +67,14 @@ graph TD
 </div>
 
 Results update asynchronously when images or vulnerability data change.
+Nais stores current findings rather than historical snapshots; use the [vulnerability metrics](../how-to/alert-on-vulnerabilities.md) in Grafana to track counts over time.
 
 ??? note "SBOM format and scan scope"
     The SBOM (software bill of materials) uses CycloneDX.
     Its signed attestation binds it to the image digest; Nais verifies it before scanning.
+
+    Nais scans only the attested SBOM against curated sources in the Trivy vulnerability database (distribution security databases and reviewed package advisories).
+    Newly disclosed vulnerabilities appear once they are published and reviewed in those sources.
 
     Coverage includes Applications and Jobs, including scaled-to-zero applications and jobs between runs, but not platform workloads or injected sidecars.
 

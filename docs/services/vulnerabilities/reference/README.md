@@ -6,14 +6,14 @@ tags: [ vulnerabilities, reference ]
 
 ## Known limitations and alternatives
 
-Due to [Trivy](https://github.com/aquasecurity/trivy-action), you'll receive a simplified dependency graph, as Trivy
-doesn't support Gradle or Maven's dependency resolution.
+By default, `nais/docker-build-push` generates an SBOM from the built container image using [Trivy :octicons-link-external-16:](https://github.com/aquasecurity/trivy-action).
+Trivy inspects `.jar` files in the image directly without running Gradle or Maven dependency resolution, so it produces a simplified dependency list rather than a full graph of nested transitive dependencies.
 
-Dependency-track integrates with Trivy at runtime, ensuring that vulnerabilities from the Docker container are still detected.
+Gradle and Maven CycloneDX plugins can generate a deeper dependency graph at build time.
 
-Trivy directly parses the .jar files without access to full dependency resolution details.
-
-Gradle and Maven plugins provide a deeper graph of nested transitive dependencies.
+!!! warning "Build-tool SBOMs exclude OS packages"
+    Nais scans only the attested SBOM attached to your image.
+    If you replace the image SBOM using `byosbom` with output from a Gradle or Maven plugin, Nais will not see OS packages from your container base image.
 
 ### Gradle Plugin
 

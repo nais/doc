@@ -1,5 +1,5 @@
 ---
-tags: [salsa, slsa, supply-chain, vulnerabilities, explanation]
+tags: [sbom, supply-chain, vulnerabilities]
 ---
 
 # Vulnerability insights and management
