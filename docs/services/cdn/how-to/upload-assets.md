@@ -40,9 +40,9 @@ jobs:
       id-token: write
 
     steps:
-      - uses: actions/checkout@v6 # Should be pinned (1)
+      - uses: actions/checkout@v7 # Should be pinned (1)
       - name: Upload static files to CDN
-        uses: nais/deploy/actions/cdn-upload/v2@master # Should be pinned
+        uses: nais/deploy/actions/cdn-upload/v2@v2 # Should be pinned
         with:
 {%- if tenant() != "nav" %}
           tenant: <<tenant()>>
