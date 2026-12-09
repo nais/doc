@@ -71,8 +71,9 @@ Add annotations to provide more context in your alert notifications.
    [Nais APM template](../../apm/how-to/create-alerts.md#the-templates), review
    its default severity and change it to match your team's needs.
    {% endif %}
-3. Leave direct contact-point selection unset so Grafana uses the
-   automatically managed notification policies.
+3. Enable **Advanced options** in the notification settings to use the
+   automatically managed notification policies instead of selecting a contact
+   point directly.
 4. Use **Preview routing** to verify that the labels select the contact point
    for your team's intended environment, then save the rule.
 

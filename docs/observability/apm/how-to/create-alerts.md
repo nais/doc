@@ -31,8 +31,9 @@ do not send notifications through this setup.
 3. Review the rule and its folder. The template preselects the existing team
    folder when exactly one folder title matches your team name. If no folder
    is preselected, select your team's folder in Grafana.
-4. Leave direct contact-point selection unset so Grafana uses notification
-   policies. Keep the generated `team` and `env` labels.
+4. Enable **Advanced options** in the notification settings to use notification
+   policies instead of selecting a contact point directly. Keep the generated
+   `team` and `env` labels.
 5. Use **Preview routing** to check that the rule routes to the contact point
    for your team's intended environment, then save.
 
@@ -44,9 +45,10 @@ For routing-label details, see [Configure notifications](../../alerting/how-to/g
 ## Check existing rules
 
 Template updates do not change existing alert rules. Open each existing rule
-and check its `team` and `env` labels. Remove any direct contact-point selection
-if you want to use the automatic notification policies, then use **Preview
-routing** to verify the destination before saving.
+and check its `team` and `env` labels. Enable **Advanced options** in the
+notification settings to use the automatic notification policies instead of a
+direct contact-point selection. Use **Preview routing** to verify the
+destination before saving.
 
 ## The templates
 
