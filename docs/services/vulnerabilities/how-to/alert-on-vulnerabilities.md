@@ -12,7 +12,25 @@ Use Nais workload metrics to alert your team when vulnerabilities exceed your ch
 
     The metrics `nais_workload_vulnerabilities_priority` and `nais_workload_risk_score` are no longer exported. Replace rules that use them with severity or KEV alerts, choosing thresholds for your team's needs.
 
+    Rules that still use the old labels match nothing and never fire. For example, replace:
+
+    ```promql
+    sum by (workload_name, workload_cluster, severity) (nais_workload_vulnerabilities{severity="CRITICAL", workload_namespace="<MY-TEAM>"}) > 0
+    ```
+
+    with:
+
+    ```promql
+    max by (environment, team, workload) (nais_workload_vulnerabilities{severity="CRITICAL", team="<MY-TEAM>"}) > 0
+    ```
+
+    Use `max` instead of `sum`, and `team` instead of `workload_namespace`. You do not need a `k8s_cluster_name` selector: it is added to the rule automatically, and any value you set is replaced.
+
 Use `max`, not `sum`, across replicas: each replica exports counts for the same workloads.
+
+Each series has the labels `environment`, `team` and `workload`, and `nais_workload_vulnerabilities` also has `severity`. Like your other metrics, each series also has `k8s_cluster_name` (the workload's cluster) and `namespace` (the team).
+
+A `PrometheusRule` only sees workloads in the environment where the rule is deployed. To cover workloads in several environments, deploy the rule to each of them.
 
 ## Prerequisites
 
@@ -83,8 +101,10 @@ The KEV series is absent until the catalog is loaded. An absent series does not 
 
 ## Activate alerts
 
+Deploy the rule to every environment where your workloads run.
+
 === "Automatically"
-    Add the rule file to your application repository and deploy it with [Nais GitHub Action](../../../build/how-to/build-and-deploy.md).
+    Add the rule file to your application repository and deploy it with [Nais GitHub Action](../../../build/how-to/build-and-deploy.md) to each environment.
 
 === "Manually"
     Apply the rule file you created, for example:
@@ -110,6 +130,8 @@ Alternatively, you can create alerts directly in Grafana without deploying Kuber
    max by (environment, team, workload) (nais_workload_vulnerabilities_kev{team="<MY-TEAM>"})
    ```
 4. Set the threshold and connect to a Slack contact point
+
+A Grafana alert rule is not deployed to an environment, so it is not limited to one. Keep `environment` in the `by` clause to get one alert per environment.
 
 See [Create alert in Grafana](../../../observability/alerting/how-to/grafana.md) for a complete step-by-step guide.
 
