@@ -26,9 +26,9 @@
 	</span>
 	<input {...rest} {id} type="search" bind:value aria-busy={loading} />
 	{#if value}
-		<button type="button" aria-label="Clear field" onclick={() => (value = "")}
-			><X aria-hidden="true" /></button
-		>
+		<button type="button" aria-label="Clear field" onclick={() => (value = "")}>
+			<X aria-hidden="true" />
+		</button>
 	{/if}
 </div>
 

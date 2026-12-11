@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { browser } from "$app/env";
 	import { getContext, type PageContext } from "#lib/state/page_context.svelte.ts";
+	import { browser } from "$app/env";
 	import { Pencil as PencilIcon } from "@lucide/svelte";
 	import { tick } from "svelte";
 
@@ -70,8 +70,10 @@
 				input?.setSelectionRange(0, value.length);
 			}
 		}}
-		class:hidden={edit}>{value}<PencilIcon style="margin-left: 0.3rem;" /></button
+		class:hidden={edit}
 	>
+		{value}<PencilIcon style="margin-left: 0.3rem;" />
+	</button>
 {/if}
 
 <style>

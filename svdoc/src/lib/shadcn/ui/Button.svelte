@@ -18,17 +18,19 @@
 
 {#if rest.as === "a"}
 	{@const { as, class: className, ...attributes } = rest}
-	<svelte:element this={as} {...attributes} class={["sh-button", `variant-${variant}`, className]}
-		>{@render content()}</svelte:element
-	>
+	<svelte:element this={as} {...attributes} class={["sh-button", `variant-${variant}`, className]}>
+		{@render content()}
+	</svelte:element>
 {:else}
 	{@const { as = "button", class: className, type = "button", ...attributes } = rest}
 	<svelte:element
 		this={as}
 		{...attributes}
 		{type}
-		class={["sh-button", `variant-${variant}`, className]}>{@render content()}</svelte:element
+		class={["sh-button", `variant-${variant}`, className]}
 	>
+		{@render content()}
+	</svelte:element>
 {/if}
 
 <style>

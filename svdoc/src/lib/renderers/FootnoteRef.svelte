@@ -10,14 +10,16 @@
 	let { token }: { token: FootnoteRefToken } = $props();
 </script>
 
-<sup class="footnote-ref"
-	><a
+<sup class="footnote-ref">
+	<a
 		id="footnote-ref-{token.id}"
 		href="#footnote-{token.id}"
 		data-footnote-ref
-		aria-describedby="footnote-label">{token.label}</a
-	></sup
->
+		aria-describedby="footnote-label"
+	>
+		{token.label}
+	</a>
+</sup>
 
 <style>
 	.footnote-ref {
