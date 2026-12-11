@@ -150,6 +150,14 @@ Pin new GitHub Actions before opening a pull request:
 mise exec -- ratchet pin .github/workflows/*.yml
 ```
 
+To refresh GitHub Actions pins without changing version constraints, run
+`mise run update:actions`. A floating tag like `v7` can move to a newer commit,
+but an exact tag like `v7.0.1` stays at that version.
+
+To move to the latest versions, including new major versions, run
+`mise run upgrade:actions`. Both tasks edit workflow files in place and pin
+Actions to commit SHAs. Review the changes before committing.
+
 pnpm requires package versions to be at least seven days old. Version-specific
 exceptions in `svdoc/pnpm-workspace.yaml` keep the existing lockfile installable.
 Remove exceptions once those versions are seven days old. Dependabot groups minor and patch
