@@ -62,6 +62,14 @@ depends = ["check:lint", "check:svelte-check", "check:test", "check:ratchet"]
 description = "Verify all GitHub Actions are pinned"
 run = "ratchet lint .github/workflows/*.yml"
 
+[tasks."update:actions"]
+description = "Refresh GitHub Actions commit SHAs without changing version constraints"
+run = "ratchet update .github/workflows/*.yml"
+
+[tasks."upgrade:actions"]
+description = "Upgrade GitHub Actions to the latest versions and pin them to commit SHAs"
+run = "ratchet upgrade .github/workflows/*.yml"
+
 [tasks."check:test"]
 description = "Run unit tests for svdoc"
 depends = ["setup"]
