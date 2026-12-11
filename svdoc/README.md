@@ -67,7 +67,7 @@ can still exceed Vite's size warning threshold; ordinary pages do not load them.
 ### Shared UI pilot
 
 The documentation search, tags and Markdown headings use the published
-`@nais/ui@0.2.0` package from `nais/console-frontend`. The local Modal adapter
+`@nais/ui` package from `nais/console-frontend`. The local Modal adapter
 preserves doc's props, accessible name and description, dimensions and scrolling.
 It unmounts the search header and results when closed, even though the package
 keeps its dialog shell mounted. Bits UI handles initial focus and focus return;
@@ -92,8 +92,8 @@ mise run build nav ssb test-nais ldir atil ci-nais dev-nais miljodir novari ks-d
 ```
 
 `svdoc/.npmrc` maps the `@nais` scope to Nais's public Google Artifact Registry.
-No token or Google authentication is required. The dependency is pinned to
-`0.2.0`, and setup installs the frozen lockfile. `@nais/ui` is exempt from the
+No token or Google authentication is required. `package.json` pins the package
+version, and setup installs the frozen lockfile. `@nais/ui` is exempt from the
 release-age delay in `pnpm-workspace.yaml`; the delay still applies to other
 packages unless separately listed.
 
@@ -116,8 +116,8 @@ the package has a different dark `--info-foreground`.
 Before permanent adoption:
 
 - Resolve the existing peer warning from `runed@0.35.1`, used by both doc's
-  Bits UI and the package's `bits-ui@2.20.2`. Its optional SvelteKit peer declares
-  `^2.21.0`, but doc uses `3.2.0`. The dialog uses the framework-independent
+  and the package's versions of Bits UI. Its optional SvelteKit peer declares
+  `^2.21.0`, but doc uses SvelteKit 3. The dialog uses the framework-independent
   `runed` entry point, not `runed/kit`. Do not hide the warning with an override.
 - Agree on publishing ownership, immutable versions and semantic-versioning/release notes.
 - Define supported Svelte, SvelteKit and Bits UI versions. The package pins
