@@ -6,7 +6,7 @@ tags: [reference, metrics]
 
 ## Retention
 
-The default metrics retention is 30 days.
+The default metrics retention is 90 days.
 If you need data stored longer than this, we recommend using [BigQuery](../../../persistence/bigquery/README.md).
 Then you have full control of the database and retention.
 

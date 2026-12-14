@@ -39,6 +39,14 @@ graph
 
 </center>
 
+## Retention
+
+| Signal | Retention |
+| --- | --- |
+| Metrics | 90 days |
+| Logs | 90 days |
+| Traces | 7 days in production, 2 days in non-production |
+
 ## Automatic observability
 
 Nais can inject OpenTelemetry agents into your application at startup. With a few lines of YAML configuration, you get traces, metrics, and runtime data flowing to the [Nais APM](<<tenant_url("grafana", "a/nais-apm-app")>>) dashboards — no code changes required.
