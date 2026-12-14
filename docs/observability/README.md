@@ -45,7 +45,7 @@ graph
 | --- | --- |
 | Metrics | 90 days |
 | Logs | 90 days |
-| Traces | 7 days in production, 2 days in non-production |
+| Traces | 7 days (can be shorter in non-production environments) |
 
 ## Automatic observability
 
