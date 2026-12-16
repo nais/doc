@@ -71,7 +71,10 @@ tags: [naisdevice, how-to]
            If a remediation required by Kolide makes you feel unsafe - feel free to ask in [#naisdevice Slack channel](https://nav-it.slack.com/archives/C013XV66XHB).
     {% endif %}
     1. Go to [github.com/nais/device](https://github.com/nais/device/releases/latest).
-    1. Download and run the newest `<<naisdevice_name()>>.exe` installer (you will be asked for administrator access when you run the installer).
+	1. Use the powershell-prompt: $env:PROCESSOR_ARCHITECTURE to identify your computer setup (AMD/ARM)
+    1. Download the newest `<<naisdevice_name()>>.exe` 
+	1. Go to the file location, right-click on the file and go to Properties. Click the box "remove block" (Fjern blokkering). Press "use" and then "ok".
+	1. Run the installer (you will be asked for administrator access when you run the installer).
     1. Start _naisdevice_ from the _Start menu_.
 
 === "Ubuntu"
