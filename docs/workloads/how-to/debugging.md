@@ -120,10 +120,10 @@ The JVM writes `/tmp/heap.hprof` into the application container's `/tmp`, which 
 
 ### Getting the heap dump
 
-While the debug container is still running, stream the heap dump to your local machine from another terminal:
+While the debug container is still running, copy the heap dump to your local machine from another terminal. Include `--retries` so large files resume automatically if the connection drops:
 
 ```bash
-kubectl exec <pod-name> -c <debugger-container> -- cat /proc/<pid>/root/tmp/heap.hprof > heap.hprof
+kubectl cp <pod-name>:/proc/<pid>/root/tmp/heap.hprof ./heap.hprof -c <debugger-container> --retries=5
 ```
 
 Remove the file from the debug container afterwards to free up `/tmp`:
