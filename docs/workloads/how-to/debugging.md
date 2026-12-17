@@ -18,30 +18,40 @@ Keep in mind that in the Kubernetes documentation, the term "application" is a m
 
 ## `kubectl` debug
 
-You can run an [ephemeral container](https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/) in a pod using the `kubectl debug` command.
-
-The following example starts a shell in a new ephemeral container in the `my-pod-name` pod using the nais debug image:
+Run an [ephemeral container :octicons-link-external-16:](https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/) in a pod with `kubectl debug`:
 
 ```bash
-kubectl debug -it my-pod-name --image="europe-north1-docker.pkg.dev/nais-io/nais/images/debug:latest" --profile=restricted
+kubectl debug -it <pod-name> \
+  --target=<application-name> \
+  --image="europe-north1-docker.pkg.dev/nais-io/nais/images/debug:latest" \
+  --profile=restricted
 ```
 
-Once the ephemeral container is created, you will be presented with a shell prompt where you can try debugging the issue.
+`--target` shares the application container's process namespace, which is required for JVM diagnostics (`jcmd`, `jmap`) and accessing the application's `/tmp`.
 
-!!! info "image capabilities"
+Note the ephemeral container name printed when the session starts (for example `debugger-xxxxx`) if you need to copy files out later.
 
-    The specified `--image` cant have more capabilities than the pod it is attached to and must be able to run as non-root.
+!!! info "Ephemeral container restrictions"
 
-### Mounting /tmp
+    Ephemeral containers must use an allowed image, run as non-root with `--profile=restricted`, and cannot mount volumes.
 
-In order for the debug container to access the same /tmp volume as the main container you need to specify a volume mount like this:
+### Accessing the application's `/tmp`
 
-```
-kubectl debug -it my-pod-name \
+Ephemeral containers are not allowed to mount volumes, including `writable-tmp`.
+
+Instead, when you attach with `--target=<application-name>` using `europe-north1-docker.pkg.dev/nais-io/nais/images/debug:latest`, the debug container runs as UID/GID `1069:1069` (matching Nais application defaults) and can access the application container's `/tmp` at `/proc/<pid>/root/tmp` (typically `/proc/1/root/tmp`).
+
+If your application overrides its user or group, pass matching `runAsUser` and `runAsGroup` values via `--custom`:
+
+```bash
+kubectl debug -it <pod-name> \
+  --target=<application-name> \
+  --image="europe-north1-docker.pkg.dev/nais-io/nais/images/debug:latest" \
   --profile=restricted \
-  --image europe-north1-docker.pkg.dev/nais-io/nais/images/debug:latest \
-  --custom=<(echo '{"volumeMounts":[{"mountPath":"/tmp","name":"writable-tmp"}]}')
+  --custom=<(echo '{"securityContext":{"runAsUser":1000,"runAsGroup":1000}}')
 ```
+
+The application container must be running for `/proc/<pid>/root` to exist.
 
 ## `kubectl` attach
 
@@ -60,15 +70,15 @@ If you experience memory leaks in Java processes you can get heap dumps either a
 
 ### Automatically on OOM
 
-Use `JDK_JAVA_OPTIONS` to enable automatic heap dumps on OutOfMemoryError (OOM) to `/tmp`.
+Use `JDK_JAVA_OPTIONS` to enable automatic heap dumps on OutOfMemoryError (OOM) to `/tmp`:
 
-```
+```yaml
 env:
   - name: JDK_JAVA_OPTIONS
     value: -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/tmp
 ```
 
-The `/tmp` volume is maintained through restarts, so if your app is restarting because of OOM, the heap dumps can be retrieved from there.
+The `/tmp` volume persists across container restarts in the same pod. Once the application container has restarted, retrieve the heap dump from `/proc/<pid>/root/tmp` using a debug container as shown below.
 
 ### Triggering with JMX
 
@@ -90,24 +100,39 @@ Run `jconsole`/`visualvm` with `localhost:9999` without authentication.
 
 ### Manually on-demand
 
-You can use `jmap` to create a heap dump of a running Java process.
+Start a debug container targeting your application container (this also works for distroless images without a shell or JDK tools):
 
-Find a pod and exec `jmap` in it (assuming PID 1 is the Java process):
+```bash
+kubectl debug -it <pod-name> \
+  --target=<application-name> \
+  --image="europe-north1-docker.pkg.dev/nais-io/nais/images/debug:latest" \
+  --profile=restricted
+```
 
+Inside the debug container, find the Java process PID (usually `1`) and create a heap dump in `/tmp`:
+
+```bash
+ps -ef
+jcmd <pid> GC.heap_dump /tmp/heap.hprof
 ```
-kubectl get pods -l app=[app-name]
-kubectl exec [pod-name] -- jmap -dump:all,file=/tmp/heap.hprof 1
-```
+
+The JVM writes `/tmp/heap.hprof` into the application container's `/tmp`, which is available from the debug container at `/proc/<pid>/root/tmp/heap.hprof`.
 
 ### Getting the heap dump
 
-You can use `kubectl cp` to get the files from the pod to your local computer:
+While the debug container is still running, stream the heap dump to your local machine from another terminal:
 
-```
-kubectl cp [pod-name]:/tmp/heap.hprof ./heap.hprof
+```bash
+kubectl exec <pod-name> -c <debugger-container> -- cat /proc/<pid>/root/tmp/heap.hprof > heap.hprof
 ```
 
-You can inspect the heap dumps with tools like JProfiler, VisualVM or IntelliJ.
+Remove the file from the debug container afterwards to free up `/tmp`:
+
+```bash
+rm /proc/<pid>/root/tmp/heap.hprof
+```
+
+Inspect the heap dump with tools like JProfiler, VisualVM, or IntelliJ.
 
 ## FAQ
 
