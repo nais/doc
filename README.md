@@ -96,7 +96,7 @@ The documentation site lives in [`svdoc/`](./svdoc) and uses SvelteKit, Node.js 
 
 ### 1. Install mise
 
-Follow the [mise installation guide](https://mise.jdx.dev/getting-started.html). Node.js and pnpm are pinned in [`mise.toml`](./mise.toml) and installed automatically.
+Follow the [mise installation guide](https://mise.jdx.dev/getting-started.html). mise installs the Node.js and pnpm versions pinned in [`mise/config.toml`](./mise/config.toml). Task scripts live in [`mise/tasks/`](./mise/tasks/).
 
 ### 2. Install dependencies
 
@@ -143,7 +143,7 @@ mise run check:ratchet      # verify GitHub Actions are SHA-pinned
 mise run fmt                # format with prettier
 ```
 
-Pull requests run all checks in CI. Ratchet is pinned in `mise.toml`.
+Pull requests run all checks in CI. Ratchet is pinned in `mise/config.toml`.
 Pin new GitHub Actions before opening a pull request:
 
 ```bash

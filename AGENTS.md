@@ -188,7 +188,7 @@ final pass on any prose you write or edit.
 
 ## Building and checking
 
-Tasks are managed with [mise](https://mise.jdx.dev/) (`mise.toml`):
+Tasks are Bash scripts in `mise/tasks/`. [mise](https://mise.jdx.dev/) reads tool versions from `mise/config.toml`.
 
 ```bash
 mise run setup    # install deps with pnpm
