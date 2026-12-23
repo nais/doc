@@ -112,6 +112,23 @@ mise run local
 
 This installs dependencies (if needed) and starts the dev server.
 
+### Preview docs from a local Nais CLI checkout
+
+Start the dev server with `mise run local`. Open the local docs and select
+**CLI** in the sidebar. In another terminal, run this from the `nais/doc`
+root whenever you change the CLI commands or documentation:
+
+```sh
+mise run generate:cli
+```
+
+The task reads from `../cli`, including uncommitted changes. If your checkout
+is elsewhere, use `--cli-dir /path/to/cli`. The browser reloads automatically
+when the generated docs change.
+
+The command reference shows the release version when the CLI checkout is clean
+and `HEAD` has a stable tag such as `v13.0.0`. Otherwise, it shows **Local preview**.
+
 ### 3a. Serve a tenant-specific version of the documentation
 
 ```bash
