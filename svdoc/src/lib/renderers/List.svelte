@@ -11,7 +11,7 @@
 <svelte:element
 	this={token.ordered ? "ol" : "ul"}
 	start={token.ordered && typeof token.start === "number" ? token.start : undefined}
-	class={isTaskList ? "task-list" : ""}
+	class={isTaskList ? "task-list" : "markdown-list"}
 >
 	{#each token.items as item, i (i)}
 		<ListItemRenderer token={item} />
@@ -19,6 +19,14 @@
 </svelte:element>
 
 <style>
+	.markdown-list {
+		padding-inline-start: 1.5rem;
+	}
+
+	.markdown-list:has(+ :global(:is(h2, h3, h4, h5, h6))) {
+		margin-block-end: 1.5rem;
+	}
+
 	/* Hide bullet markers for task lists */
 	:global(.task-list) {
 		list-style: none;

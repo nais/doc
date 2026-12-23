@@ -24,6 +24,26 @@ body {
 	width: auto;
 }
 
+a > code + .external-link-icon {
+	margin-inline-start: 0.25em;
+}
+
+/* Inline warning badges, e.g. *:octicons-alert-16: Deprecated* */
+em:has(> .warning-icon:first-child) {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0.1rem 0.45rem;
+	border: 1px solid var(--warning-border);
+	border-radius: 1rem;
+	background: var(--warning-muted);
+	color: var(--warning);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	font-style: normal;
+	vertical-align: middle;
+}
+
 /* Emoji font stack for consistent rendering across platforms */
 .emoji {
 	font-family:
@@ -130,8 +150,8 @@ h6:first-child {
 }
 
 /* External link icon for links that open in new tab */
-a[target="_blank"]:not(.no-icon)::after,
-a[href^="http"]:not([href*="nais.io"]):not(.no-icon)::after {
+a[target="_blank"]:not(.no-icon, :has(.external-link-icon))::after,
+a[href^="http"]:not([href*="nais.io"]):not(.no-icon, :has(.external-link-icon))::after {
 	content: "";
 	display: inline-block;
 	width: 0.75em;
