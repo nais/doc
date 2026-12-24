@@ -4,13 +4,13 @@ tags: [secrets, how-to, cli]
 
 # Get a platform-managed secret value using the CLI
 
-This guide shows you how to look up and retrieve the value of a platform-managed secret for one of your workloads using the [Nais CLI](https://cli.nais.io).
+This guide shows you how to look up and retrieve the value of a platform-managed secret for one of your workloads using the [Nais CLI](../../../operate/cli/README.md).
 
 Platform-managed secrets are provisioned by Nais on behalf of your workload, but may be needed for local development or debugging. They can also be seen in [Nais Console](https://console.nais.io) in the "Instance Groups" page for your workload.
 
 ## Prerequisites
 
-- [Nais CLI](https://cli.nais.io) installed and authenticated
+- [Nais CLI](../../../operate/cli/README.md#installation) installed and authenticated
 - [`jq`](https://jqlang.org) (or similar JSON tool) installed
 - Member of the [Nais team](../../../explanations/team.md) that owns the workload
 

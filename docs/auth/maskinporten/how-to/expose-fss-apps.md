@@ -39,7 +39,7 @@ Ensure you are logged in, have `kubectl` installed and configured, and are in th
 kubectl config set-context --current --namespace=myteam
 ```
 
-Then, install the Nais CLI if you haven't already - https://cli.nais.io/
+Then, [install the Nais CLI](../../../operate/cli/README.md#installation) if you haven't already.
 
 Run the following command to generate the necessary manifests:
 

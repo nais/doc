@@ -9,7 +9,7 @@ Use this how-to to connect to a Postgres database with your personal user, for a
 ## Prerequisites
 
 - You're a member of the [Nais team](../../../explanations/team.md) that owns the database
-- You have the [Nais CLI :octicons-link-external-16:](https://cli.nais.io/) installed and are logged in with `nais login --nais`
+- You have the [Nais CLI](../../../operate/cli/README.md#installation) installed and are logged in with `nais login --nais`
 - `psql` on `PATH`
 
 The CLI grants temporary personal access: read-only access to the database for 30 minutes by default. For access levels and lifetime, see [Postgres personal access](../reference/personal-access.md).

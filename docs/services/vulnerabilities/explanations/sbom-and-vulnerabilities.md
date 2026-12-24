@@ -54,7 +54,7 @@ graph TD
     Find every workload affected by a CVE with `nais vulnerability search <CVE> --my-teams`, or `-A` for all teams.
     Both clients use Nais API.
 
-    [Open Console](<<tenant_url("console")>>) | [CLI documentation :octicons-link-external-16:](https://cli.nais.io) | [Nais API](../../../operate/console/api.md)
+    [Open Console](<<tenant_url("console")>>) | [CLI documentation](../../../operate/cli/reference/vulnerability/README.md) | [Nais API](../../../operate/console/api.md)
 
 - :technologist: **Nais MCP**
 

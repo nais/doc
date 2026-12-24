@@ -9,7 +9,7 @@ llms:
 
 To make your application available to others, you need to build and deploy it.
 
-Nais attempts to make this as simple as possible by providing a set of [GitHub Actions](https://docs.github.com/en/actions) and the [Nais CLI](../operate/cli.md).
+Nais attempts to make this as simple as possible by providing a set of [GitHub Actions](https://docs.github.com/en/actions) and the [Nais CLI](../operate/cli/README.md).
 
 Use these to compose your own build and deploy pipeline through [Github Actions workflows](https://docs.github.com/en/actions/using-workflows).
 

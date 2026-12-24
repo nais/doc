@@ -175,6 +175,7 @@ interface TaggedPage {
  * Navigation item in the sidebar tree
  */
 export interface NavItem {
+	deprecated?: boolean;
 	title: string;
 	href: string;
 	children?: NavItem[];
@@ -876,6 +877,7 @@ class ContentStore {
 				title,
 				href: withBase(urlPath),
 				children: children.length > 0 ? children : undefined,
+				deprecated: this.documents.get(`${fullPath}/README.md`)?.attributes.deprecated,
 				hasContent,
 			};
 		} else {
@@ -895,6 +897,7 @@ class ContentStore {
 			return {
 				title,
 				href: withBase(urlPath),
+				deprecated: doc?.attributes.deprecated,
 				hasContent: true,
 			};
 		}

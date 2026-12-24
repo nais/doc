@@ -13,6 +13,11 @@ const iconSets: Record<string, IconifyJSON> = {
 	"fontawesome-brands": fa6Brands,
 };
 
+const iconClasses = new Map([
+	["octicons-link-external-16", "external-link-icon"],
+	["octicons-alert-16", "warning-icon"],
+]);
+
 // Sorted by length descending to match longer prefixes first
 const knownPrefixes = Object.keys(iconSets).sort((a, b) => b.length - a.length);
 
@@ -63,7 +68,8 @@ export function getIconSvg(shortcode: string): string | null {
 		"aria-hidden": "true",
 	});
 
-	return `<span class="emoji-icon">${svgHtml}</span>`;
+	const extraClass = iconClasses.get(shortcode);
+	return `<span class="emoji-icon${extraClass ? ` ${extraClass}` : ""}">${svgHtml}</span>`;
 }
 
 /**

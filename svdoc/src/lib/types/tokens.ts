@@ -83,6 +83,7 @@ export interface AnnotatedCodeToken extends Tokens.Code {
  * Frontmatter attributes extracted from markdown files
  */
 export interface Attributes {
+	deprecated?: boolean;
 	title?: string;
 	description?: string;
 	/** Curated placement in llms.txt. */

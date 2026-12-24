@@ -3,7 +3,7 @@ title: Workaround for password synchronization issues
 tags: [postgres, password, credentials, how-to]
 ---
 
-We recommend using [nais-cli] for rotating password for your Postgres database user.
+Use [`nais cloudsql password rotate`](../../../operate/cli/reference/cloudsql/password/rotate/README.md) to rotate the password for your Postgres database user.
 
 ```bash
 nais cloudsql password rotate <app-name> \
@@ -22,5 +22,3 @@ kubectl get secret google-sql-<MYAPP> -o jsonpath="{ .data['<YOUR PASSWORD VARIA
 
 Log in to the Google [Cloud Console](https://console.cloud.google.com) and set the password manually for the application user in the sql instance:
 SQL -> `DB_INSTANCE` -> Users -> `USERNAME` -> Change password
-
-[nais-cli]: https://cli.nais.io

@@ -1,0 +1,8 @@
+[settings]
+pin = true
+
+[tools]
+node = "24.22.1"
+pnpm = "11.22.0"
+go = "1.27.3"
+"go:github.com/sethvargo/ratchet" = "0.12.0"

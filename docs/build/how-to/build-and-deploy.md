@@ -7,7 +7,7 @@ llms:
 
 # Build and deploy with GitHub Actions
 
-This how-to guide shows you how to build and deploy your application using [GitHub Actions](https://help.github.com/en/actions/automating-your-workflow-with-github-actions) and the [Nais CLI](../../operate/cli.md).
+This how-to guide shows you how to build and deploy your application using [GitHub Actions](https://help.github.com/en/actions/automating-your-workflow-with-github-actions) and the [Nais CLI](../../operate/cli/README.md).
 
 ## Prerequisites
 

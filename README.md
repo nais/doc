@@ -96,7 +96,7 @@ The documentation site lives in [`svdoc/`](./svdoc) and uses SvelteKit, Node.js 
 
 ### 1. Install mise
 
-Follow the [mise installation guide](https://mise.jdx.dev/getting-started.html). Node.js and pnpm are pinned in [`mise.toml`](./mise.toml) and installed automatically.
+Follow the [mise installation guide](https://mise.jdx.dev/getting-started.html). mise installs the Node.js and pnpm versions pinned in [`mise/config.toml`](./mise/config.toml). Task scripts live in [`mise/tasks/`](./mise/tasks/).
 
 ### 2. Install dependencies
 
@@ -111,6 +111,23 @@ mise run local
 ```
 
 This installs dependencies (if needed) and starts the dev server.
+
+### Preview docs from a local Nais CLI checkout
+
+Start the dev server with `mise run local`. Open the local docs and select
+**CLI** in the sidebar. In another terminal, run this from the `nais/doc`
+root whenever you change the CLI commands or documentation:
+
+```sh
+mise run generate:cli
+```
+
+The task reads from `../cli`, including uncommitted changes. If your checkout
+is elsewhere, use `--cli-dir /path/to/cli`. The browser reloads automatically
+when the generated docs change.
+
+The command reference shows the release version when the CLI checkout is clean
+and `HEAD` has a stable tag such as `v13.0.0`. Otherwise, it shows **Local preview**.
 
 ### 3a. Serve a tenant-specific version of the documentation
 
@@ -143,7 +160,7 @@ mise run check:ratchet      # verify GitHub Actions are SHA-pinned
 mise run fmt                # format with prettier
 ```
 
-Pull requests run all checks in CI. Ratchet is pinned in `mise.toml`.
+Pull requests run all checks in CI. Ratchet is pinned in `mise/config.toml`.
 Pin new GitHub Actions before opening a pull request:
 
 ```bash

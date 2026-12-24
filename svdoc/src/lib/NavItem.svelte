@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from "$app/state";
+	import { TriangleAlert } from "@lucide/svelte";
 	import type { NavItem } from "./content-store";
 	import Self from "./NavItem.svelte";
 
@@ -35,6 +36,15 @@
 	const isActive = $derived(page.url.pathname.replaceAll(/\/+$/g, "") === item.href);
 </script>
 
+{#snippet label()}
+	{item.title}
+	{#if item.deprecated}
+		<span class="deprecated" role="img" aria-label="Deprecated" title="Deprecated">
+			<TriangleAlert size={15} aria-hidden="true" />
+		</span>
+	{/if}
+{/snippet}
+
 <li class="nav-item" class:nav-item--top={depth === 0}>
 	{#if hasChildren}
 		<details class="nav-details" open={isOpen}>
@@ -54,7 +64,7 @@
 						class:nav-link--active={isActive}
 						aria-current={isActive ? "page" : undefined}
 					>
-						{item.title}
+						{@render label()}
 					</a>
 				{:else}
 					<span
@@ -88,12 +98,19 @@
 			class:nav-link--active={isActive}
 			aria-current={isActive ? "page" : undefined}
 		>
-			{item.title}
+			{@render label()}
 		</a>
 	{/if}
 </li>
 
 <style>
+	.deprecated {
+		display: inline-flex;
+		vertical-align: middle;
+		margin-inline-start: 0.25rem;
+		color: var(--warning);
+	}
+
 	.nav-item {
 		margin-bottom: 0;
 		list-style: none;

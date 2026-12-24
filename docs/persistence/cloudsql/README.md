@@ -119,4 +119,4 @@ Your application may not be able to connect to the database until the provisioni
     You can fix this by specifying in the [Nais manifest](../../workloads/application/reference/spec.md#gcpsqlinstancestype)
     the version type to the same as the current or a higher version.
 
-[nais-cli]: https://cli.nais.io
+[nais-cli]: ../../operate/cli/reference/cloudsql/README.md

@@ -5,7 +5,7 @@ tags: [build, deploy, how-to]
 # Set up a complete deploy pipeline
 
 This guide shows the recommended setup for deploying an application to several
-environments with the [Nais CLI](../../operate/cli.md). It builds on
+environments with the [Nais CLI](../../operate/cli/README.md). It builds on
 [Build and deploy with GitHub Actions](build-and-deploy.md), adding environment
 mixins for per-environment configuration and a split between code and manifest
 deploys.
