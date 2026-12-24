@@ -149,7 +149,7 @@ function renderCommand(cmd: Command, parent: string, commands: Command[]) {
 			cmd.deprecation && "---\ndeprecated: true\n---",
 			`# ${cmd.fullName}`,
 			cmd.deprecation && warning(cmd, commands),
-			`\`\`\`shell\n${text(cmd.synopsis, "synopsis")}\n\`\`\``,
+			`\`\`\`bash title="Usage"\n${text(cmd.synopsis, "synopsis")}\n\`\`\``,
 			cmd.description?.trim() || cmd.title,
 			section(
 				"Aliases",
@@ -168,7 +168,7 @@ function renderCommand(cmd: Command, parent: string, commands: Command[]) {
 }
 
 // Render and validate the complete export before changing any files on disk.
-export function renderReference(doc: Document, intro: string, tag: string, revision: string) {
+export function renderReference(doc: Document, intro: string, tag: string) {
 	if (doc.schemaVersion !== 1 || doc.name !== "nais") throw new Error("Unsupported CLI export");
 	if (!Array.isArray(doc.commands) || !doc.commands.length) throw new Error("Missing CLI commands");
 	const pages = new Map<string, string>();
@@ -216,11 +216,11 @@ export function renderReference(doc: Document, intro: string, tag: string, revis
 	);
 	const source =
 		tag === "local"
-			? "Local preview"
-			: `[nais ${tag} :octicons-link-external-16:](https://github.com/nais/cli/releases/tag/${tag})`;
+			? "**Local preview** of the commands in your Nais CLI checkout."
+			: `This reference covers Nais CLI **${tag}**. [View the latest release on GitHub :octicons-link-external-16:](https://github.com/nais/cli/releases/latest)`;
 	pages.set(
 		"reference/README.md",
-		`# CLI commands\n\n${source} · [\`${revision.slice(0, 12)}\`:octicons-link-external-16:](https://github.com/nais/cli/commit/${revision})\n\n${commandTable(doc.commands).join("\n")}\n`,
+		`# CLI commands\n\n${source}\n\n${commandTable(doc.commands).join("\n")}\n`,
 	);
 	return pages;
 }

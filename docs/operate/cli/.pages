@@ -1,3 +1,5 @@
 title: CLI
 nav:
- - README.md
+  - README.md
+  - configuration.md
+  - Commands: reference

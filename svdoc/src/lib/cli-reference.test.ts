@@ -9,7 +9,7 @@ const doc = {
 			name: "defaults",
 			fullName: "nais defaults",
 			title: "Settings",
-			synopsis: "nais defaults <command>",
+			synopsis: "nais defaults COMMAND",
 			commands: [
 				{
 					name: "list",
@@ -41,14 +41,20 @@ const doc = {
 
 describe("CLI reference", () => {
 	it("renders the command tree and configuration with relative Markdown links", () => {
-		const pages = renderReference(doc, "# Configuration", "v12.5.0", "a".repeat(40));
-		expect(pages.get("reference/README.md")).toContain("releases/tag/v12.5.0");
+		const pages = renderReference(doc, "# Configuration", "v12.5.0");
+		expect(pages.get("reference/README.md")).toContain("Nais CLI **v12.5.0**");
+		expect(pages.get("reference/README.md")).toContain(
+			"https://github.com/nais/cli/releases/latest",
+		);
 		expect(pages.get("reference/README.md")).toContain(
 			"| [`nais defaults`](defaults/README.md) | Settings |",
 		);
 		expect(pages.has("reference/configuration.md")).toBe(false);
 		expect(pages.get("configuration.md")).toContain("(reference/defaults/list/README.md)");
 		expect(pages.get("configuration.md")).toContain("### team\n\nDefault team\n\nUse `--team`.");
+		expect(pages.get("reference/defaults/README.md")).toContain(
+			'```bash title="Usage"\nnais defaults COMMAND\n```',
+		);
 		expect(pages.get("reference/defaults/README.md")).toContain("(list/README.md)");
 		const page = pages.get("reference/defaults/list/README.md");
 		for (const value of [
@@ -63,7 +69,7 @@ describe("CLI reference", () => {
 	});
 
 	it("marks deprecated commands in navigation and lists and links their replacements", () => {
-		const pages = renderReference(doc, "# Configuration", "local", "a".repeat(40));
+		const pages = renderReference(doc, "# Configuration", "local");
 		const page = pages.get("reference/defaults/old/README.md");
 		expect(page).toContain("---\ndeprecated: true\n---");
 		expect(page).toContain("Use [`nais defaults list`](../../defaults/list/README.md) instead.");
@@ -71,7 +77,8 @@ describe("CLI reference", () => {
 			"[`nais defaults old`](old/README.md) *:octicons-alert-16: Deprecated*",
 		);
 		expect(pages.has("reference/defaults/.pages")).toBe(false);
-		expect(pages.get("reference/README.md")).not.toContain("releases/tag");
+		expect(pages.get("reference/README.md")).toContain("Local preview");
+		expect(pages.get("reference/README.md")).not.toContain("releases/latest");
 	});
 
 	it("links replacement commands with arguments and skips unresolved links", () => {
@@ -81,12 +88,7 @@ describe("CLI reference", () => {
 			[["unknown"], "`nais unknown`"],
 		] as [string[], string][]) {
 			const commands = [...doc.commands, { ...old, deprecation: { replacement } }];
-			const pages = renderReference(
-				{ ...doc, commands },
-				"# Configuration",
-				"local",
-				"a".repeat(40),
-			);
+			const pages = renderReference({ ...doc, commands }, "# Configuration", "local");
 			expect(pages.has("reference/.pages")).toBe(false);
 			expect(pages.get("reference/legacy/README.md")).toContain(`Use ${expected} instead.`);
 		}
@@ -96,7 +98,7 @@ describe("CLI reference", () => {
 		const defaults = doc.commands[0];
 		const old = { ...defaults.commands[1], deprecation: { dynamicReplacement: true } };
 		const commands = [{ ...defaults, commands: [defaults.commands[0], old] }];
-		const pages = renderReference({ ...doc, commands }, "# Configuration", "local", "a".repeat(40));
+		const pages = renderReference({ ...doc, commands }, "# Configuration", "local");
 		expect(pages.get("reference/defaults/old/README.md")).toContain(
 			"The CLI determines the replacement",
 		);
@@ -128,7 +130,6 @@ describe("CLI reference", () => {
 			{ ...doc, commands: [...doc.commands, cmd] },
 			"# Configuration",
 			"local",
-			"a".repeat(40),
 		);
 		expect(pages.get("reference/apply/README.md")).toContain(
 			[
@@ -153,6 +154,6 @@ describe("CLI reference", () => {
 			{ ...doc, commands: [cmd, cmd] },
 			{ ...doc, commands: [cmd, { ...cmd, name: "../other", fullName: "nais ../other" }] },
 		])
-			expect(() => renderReference(invalid, "# Configuration", "local", "a".repeat(40))).toThrow();
+			expect(() => renderReference(invalid, "# Configuration", "local")).toThrow();
 	});
 });

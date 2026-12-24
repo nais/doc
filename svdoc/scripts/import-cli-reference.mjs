@@ -3,15 +3,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderReference } from "../src/lib/cli-reference.ts";
 
-const [jsonFile, tag, revision, sourceDir] = process.argv.slice(2);
-if (
-	!jsonFile ||
-	!sourceDir ||
-	!/^(local|v\d+\.\d+\.\d+)$/.test(tag) ||
-	!/^[0-9a-f]{40}$/.test(revision)
-) {
+const [jsonFile, tag, sourceDir] = process.argv.slice(2);
+if (!jsonFile || !sourceDir || !/^(local|v\d+\.\d+\.\d+)$/.test(tag)) {
 	throw new Error(
-		"Usage: node svdoc/scripts/import-cli-reference.mjs <cli.json> <tag|local> <sha> <cli-docs-directory>",
+		"Usage: node svdoc/scripts/import-cli-reference.mjs <cli.json> <tag|local> <cli-docs-directory>",
 	);
 }
 
@@ -23,7 +18,7 @@ const [json, index, intro] = await Promise.all([
 	readFile(join(sourceDir, "_configuration.md"), "utf8"),
 ]);
 if (!index.startsWith("# ") || !intro.startsWith("# ")) throw new Error("Missing CLI page heading");
-const pages = renderReference(JSON.parse(json), intro, tag, revision);
+const pages = renderReference(JSON.parse(json), intro, tag);
 
 async function update(file, content) {
 	const existing = await readFile(file, "utf8").catch((error) => {
