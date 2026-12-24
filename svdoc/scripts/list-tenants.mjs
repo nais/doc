@@ -6,7 +6,7 @@
  * Usage:
  *   list-tenants.mjs          → JSON: { "tenants": [{ "name", "docBuckets" }] }
  *   list-tenants.mjs --names  → space-separated tenant names (for mise build)
- *   list-tenants.mjs --matrix → GitHub Actions matrix, one entry per publish bucket
+ *   list-tenants.mjs --matrix → GitHub Actions matrix, one entry per tenant
  */
 
 const BUCKET = "nais-tenant-data";
@@ -45,9 +45,8 @@ for (const name of names) {
 if (process.argv.includes("--names")) {
 	console.log(tenants.map((t) => t.name).join(" "));
 } else if (process.argv.includes("--matrix")) {
-	const include = tenants.flatMap((t) =>
-		t.docBuckets.map((bucket) => ({ tenant: t.name, bucket })),
-	);
+	if (!tenants.length) throw new Error("No tenants discovered in bucket");
+	const include = tenants.map(({ name, docBuckets }) => ({ tenant: name, buckets: docBuckets }));
 	console.log(JSON.stringify({ include }));
 } else {
 	console.log(JSON.stringify({ tenants }, null, 2));
