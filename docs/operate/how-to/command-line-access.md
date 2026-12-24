@@ -9,7 +9,7 @@ This guide shows you how to set up command line tools for accessing Nais cluster
 ## Prerequisites
 
 - [naisdevice](../naisdevice/how-to/install.md) installed
-- [nais-cli](https://cli.nais.io) installed
+- [Nais CLI](../cli/README.md#installation) installed
 
 ## Install gcloud
 

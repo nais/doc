@@ -4,7 +4,7 @@ This how-to guide will show you how to upload a Docker image to your team's imag
 
 ## Prerequisites
 
-- [Nais CLI](https://cli.nais.io) installed.
+- [Nais CLI](../../operate/cli/README.md#installation) installed.
 - A Docker runtime installed and running on your machine
 
 ## Log into Nais

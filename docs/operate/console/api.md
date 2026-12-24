@@ -88,7 +88,7 @@ Authorization: Bearer $API_TOKEN
 
 ## Local Development
 
-For local development, use [the `nais` CLI](https://cli.nais.io):
+For local development, start a proxy with [`nais api proxy`](../cli/reference/api/proxy/README.md):
 
 ```shell
 nais api proxy

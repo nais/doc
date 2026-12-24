@@ -56,4 +56,4 @@ Use your personal Google account email as the username. The CLI proxy uses autom
 
 If a client's **Test connection** returns `password authentication failed`, check whether it connects through the CLI proxy or directly to Cloud SQL. The blank-password instruction applies only to the CLI proxy. Through the proxy, use your personal IAM username and remove any saved password. Check the Cloud SQL instance's **Users** page for your individual user or IAM group (ask your team if you cannot view it). A `permission denied for table` error *after* connecting is a separate PostgreSQL privilege problem; check the schema and whether `prepare` targeted your individual role or your IAM group.
 
-[nais-cli]: https://cli.nais.io
+[nais-cli]: ../../../operate/cli/README.md#installation

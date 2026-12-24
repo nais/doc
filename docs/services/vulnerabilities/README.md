@@ -10,4 +10,4 @@ The [SBOM and vulnerability detection overview](explanations/sbom-and-vulnerabil
 
 Get started by using our [GitHub Actions](how-to/sbom.md) to generate SBOMs and attestations for your workloads.
 
-Inspect findings in [Nais Console](../../operate/console/README.md) or the [Nais CLI :octicons-link-external-16:](https://cli.nais.io). Record assessments and suppressions in Console.
+Inspect findings in [Nais Console](../../operate/console/README.md) or the [Nais CLI](../../operate/cli/reference/vulnerability/README.md). Record assessments and suppressions in Console.

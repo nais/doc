@@ -12,7 +12,7 @@ Visit [Nais Console](https://console.<<tenant()>>.cloud.nais.io) to find and man
 
 ## CLI
 
-Use [Nais CLI](https://cli.nais.io/nais_secret.html) to interact with or manage secrets.
+Use [Nais CLI](../../../operate/cli/reference/secret/README.md) to interact with or manage secrets.
 
 ## Workloads
 
