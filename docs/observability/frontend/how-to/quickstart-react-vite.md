@@ -38,8 +38,8 @@ React Router.
 ## Install
 
 ```sh
-pnpm add @nais/apm@0.7.3
-# or: npm install @nais/apm@0.7.3 / yarn add @nais/apm@0.7.3
+pnpm add @nais/apm@0.7.5
+# or: npm install @nais/apm@0.7.5 / yarn add @nais/apm@0.7.5
 ```
 
 The React helpers used below — `ApmErrorBoundary`, `enableApmReactRouterV6`,
