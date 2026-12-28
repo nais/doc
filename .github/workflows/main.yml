@@ -35,7 +35,7 @@ jobs:
           fetch-depth: 0 # required for git date plugin
 
       - name: Install mise
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # ratchet:jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # ratchet:jdx/mise-action@v5.6.2
         with:
           install: true
           cache: true
@@ -45,7 +45,7 @@ jobs:
 
       - name: Authenticate to Google Cloud
         if: github.ref == 'refs/heads/main'
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # ratchet:google-github-actions/auth@v3.0.0
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # ratchet:google-github-actions/auth@v3.1.0
         with:
           workload_identity_provider: ${{ secrets.NAIS_IO_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: nais-doc-sa@nais-io.iam.gserviceaccount.com
