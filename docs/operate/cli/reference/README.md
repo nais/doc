@@ -1,6 +1,6 @@
 # CLI commands
 
-This reference covers Nais CLI **v13.1.0**. [View the latest release on GitHub :octicons-link-external-16:](https://github.com/nais/cli/releases/latest)
+This reference covers Nais CLI **v13.1.1**. [View the latest release on GitHub :octicons-link-external-16:](https://github.com/nais/cli/releases/latest)
 
 | Command | Description |
 | --- | --- |
